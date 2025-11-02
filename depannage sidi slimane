@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>DEPANNAGE SIDI SLIMANE</title>
+  <style>
+    :root{
+      --accent:#0b8a46;    /* أخضر */
+      --accent-dark:#056233;
+      --bg:#f6fbf8;
+      --card:#ffffff;
+      --text:#222;
+      --muted:#556;
+      --radius:12px;
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--text);line-height:1.45}
+    a{color:inherit;text-decoration:none}
+    .top{
+      background:linear-gradient(90deg,var(--accent),var(--accent-dark));
+      color:#fff;padding:14px 16px;display:flex;gap:12px;align-items:center;justify-content:space-between;
+      border-bottom-left-radius:18px;border-bottom-right-radius:18px;
+    }
+    .brand{display:flex;gap:12px;align-items:center}
+    .logo{
+      width:52px;height:52px;border-radius:10px;background:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;color:var(--accent-dark);font-size:20px
+    }
+    .title{font-size:18px;font-weight:800}
+    .lang-switch{display:flex;gap:8px}
+    .lang-btn{background:transparent;border:1px solid rgba(255,255,255,0.25);color:#fff;padding:6px 8px;border-radius:8px;cursor:pointer}
+    .lang-btn.active{background:#fff;color:var(--accent-dark);border-color:#fff}
+    .container{max-width:1100px;margin:20px auto;padding:0 16px}
+    .hero{display:grid;grid-template-columns:1fr 380px;gap:18px;align-items:start}
+    .card{background:var(--card);padding:18px;border-radius:var(--radius);box-shadow:0 6px 18px rgba(20,20,20,0.06)}
+    .hero-left h1{margin:0 0 8px 0;font-size:26px}
+    .hero-left p{margin:0 0 12px;color:var(--muted)}
+    .cta-row{display:flex;gap:10px;flex-wrap:wrap}
+    .btn{padding:10px 14px;border-radius:10px;border:0;cursor:pointer;font-weight:700}
+    .btn-primary{background:var(--accent);color:#fff}
+    .btn-wapp{background:#25D366;color:#fff}
+    .info-list{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+    .info-item{display:flex;gap:8px;align-items:center;padding:8px 10px;border-radius:8px;background:#f2fbf6;color:var(--muted)}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:18px}
+    .service{padding:12px;border-radius:12px;background:linear-gradient(180deg,#fff,#fbfffb);border:1px solid #eee}
+    .service h3{margin:0 0 6px 0}
+    .gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-top:14px}
+    .gallery img{width:100%;height:110px;object-fit:cover;border-radius:10px;cursor:pointer;display:block}
+    .side-contact{display:flex;flex-direction:column;gap:10px}
+    .contact-number{display:flex;align-items:center;gap:10px;font-weight:700}
+    .small{font-size:13px;color:var(--muted)}
+    iframe{width:100%;height:220px;border-radius:10px;border:0}
+    footer{text-align:center;color:var(--muted);padding:20px 0;margin-top:20px}
+    .modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,0.6);z-index:99}
+    .modal.open{display:flex}
+    .modal .inner{max-width:900px;width:94%;background:#fff;padding:12px;border-radius:10px}
+    .modal img{width:100%;height:60vh;object-fit:contain;border-radius:6px}
+    @media(max-width:900px){
+      .hero{grid-template-columns:1fr;}
+      .hero-left h1{font-size:20px}
+    }
+  </style>
+</head>
+<body>
+  <div class="top">
+    <div class="brand">
+      <div class="logo">DS</div>
+      <div>
+        <div class="title" data-i18n="brand">DEPANNAGE SIDI SLIMANE</div>
+        <div style="font-size:12px;color:rgba(255,255,255,0.95)" data-i18n="slogan">نقل السيارات المعطلة — Dépannage & Remorquage</div>
+      </div>
+    </div>
+
+    <div style="display:flex;gap:12px;align-items:center">
+      <div class="lang-switch">
+        <button class="lang-btn active" id="lang-ar" data-lang="ar">العربية</button>
+        <button class="lang-btn" id="lang-fr" data-lang="fr">Français</button>
+      </div>
+      <div style="font-size:13px;color:#fff">📞 <span id="phone-display">+212770900787</span></div>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="hero">
+      <div class="card hero-left">
+        <h1 data-i18n="hero_title">نقل وجرّ السيارات — خدمة سريعة من سيدي سليمان لأي بلاصة</h1>
+        <p data-i18n="hero_sub">سيارة خاسرة؟ نجيبوها بكاميّون ديالنا ونوصّلوها للمكان اللي باغي — داخل المدينة أو خارجها 24/7.</p>
+
+        <div class="cta-row">
+          <a class="btn btn-primary" id="call-btn" href="tel:+212770900787">📞 <span data-i18n="call_now">اتصل الآن</span></a>
+          <a class="btn btn-wapp" id="wapp-btn" href="https://wa.me/212770900787?text=سلام%20/Bonjour%20%2C%20حالتي%20محتاج%20نقل%20سيارة" target="_blank">💬 WhatsApp</a>
+        </div>
+
+        <div class="info-list" aria-hidden="false">
+          <div class="info-item"><strong data-i18n="operating">الخدمة:</strong> <span style="margin-inline-start:6px" data-i18n="24h">24/7</span></div>
+          <div class="info-item"><strong data-i18n="area">المنطقة:</strong> <span style="margin-inline-start:6px" data-i18n="region">سيدي سليمان → أي بلاصة</span></div>
+          <div class="info-item"><strong data-i18n="price">التسعيرة:</strong> <span style="margin-inline-start:6px" data-i18n="from">حسب المسافة — تواصل للمعلومات</span></div>
+        </div>
+
+        <h3 style="margin-top:16px" data-i18n="services_title">الخدمات</h3>
+        <div class="grid" id="services-list">
+          <div class="service">
+            <h3 data-i18n="svc1_title">Remorquage / جرّ السيارات</h3>
+            <p data-i18n="svc1_desc">نقل السيارة المعطلة إلى الورشة أو أي عنوان تختار.</p>
+          </div>
+          <div class="service">
+            <h3 data-i18n="svc2_title">نقل داخل/خارج المدينة</h3>
+            <p data-i18n="svc2_desc">خدمة للمسافات القصيرة والطويلة.</p>
+          </div>
+          <div class="service">
+            <h3 data-i18n="svc3_title">Assistance sur place</h3>
+            <p data-i18n="svc3_desc">خدمات بسيطة في الطريق (سحب خفيف، تأمين العجلة...).</p>
+          </div>
+          <div class="service">
+            <h3 data-i18n="svc4_title">استشارة وتنسيق</h3>
+            <p data-i18n="svc4_desc">تنسيق مع ورشات التصليح ونقل للوجهة المطلوبة.</p>
+          </div>
+        </div>
+
+        <h3 style="margin-top:16px" data-i18n="gallery_title">صور الخدمة</h3>
+        <div class="gallery">
+          <!-- ضع صور الكاميّون أو الخدمات هنا داخل images/ -->
+          <img src="images/service1.jpg" alt="service1" data-img="images/service1.jpg">
+          <img src="images/service2.jpg" alt="service2" data-img="images/service2.jpg">
+          <img src="images/service3.jpg" alt="service3" data-img="images/service3.jpg">
+          <img src="images/service4.jpg" alt="service4" data-img="images/service4.jpg">
+        </div>
+      </div>
+
+      <aside class="side-contact card">
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <div class="contact-number">
+            <div style="font-size:28px">📞</div>
+            <div>
+              <div style="font-size:15px;font-weight:800" id="phone-text">+212 77 090 0787</div>
+              <div class="small">بديل: 0620 718 944</div>
+              <div class="small" data-i18n="available">متاح 24/7 — Disponible 24/7</div>
+            </div>
+          </div>
+
+          <div>
+            <strong data-i18n="where_title">الموقع</strong>
+            <!-- بدل هذا الـ iframe برابط Google Maps الخاص بموقعك لو بغيتي -->
+            <iframe id="map-iframe" src="" loading="lazy"></iframe>
+          </div>
+
+          <div>
+            <strong data-i18n="hours">أوقات الخدمة</strong>
+            <div class="small" data-i18n="hours_desc">24 ساعة في اليوم — 7 أيام في الأسبوع</div>
+          </div>
+
+          <div style="margin-top:8px">
+            <a class="btn btn-primary" href="tel:+212770900787" style="width:100%;display:inline-block;text-align:center">📞 <span data-i18n="call_now2">اتصل</span></a>
+            <a class="btn btn-wapp" href="https://wa.me/212770900787?text=سلام%20/Bonjour%20%2C%20محتاج%20نقل%20سيارة" target="_blank" style="width:100%;display:inline-block;margin-top:8px;text-align:center">💬 WhatsApp</a>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <footer class="card" style="margin-top:18px">
+      <div class="small">© <span id="year"></span> DEPANNAGE SIDI SLIMANE — كل الحقوق محفوظة</div>
+    </footer>
+  </div>
+
+  <div class="modal" id="img-modal">
+    <div class="inner">
+      <button id="close-modal" style="float:right;background:#eee;border:0;padding:6px;border-radius:6px;cursor:pointer">✕</button>
+      <img id="modal-img" src="" alt="Big view">
+    </div>
+  </div>
+
+  <script>
+    // ====== Configuration (عدل هنا إذا بغيتي) ======
+    const PHONE_PRIMARY = "212770900787"; // رقم للاتصال/واتساب: بلا +
+    const PHONE_SECOND = "212620718944";  // رقم احتياطي
+    const MAP_IFRAME_SRC = ""; // <-- هنا حط رابط iframe من Google Maps (Share → Embed a map → انسخ src داخل الـ iframe)
+    // ===============================================
+
+    // عرض الأرقام في الواجهة
+    document.getElementById('phone-display').textContent = "+" + PHONE_PRIMARY;
+    document.getElementById('phone-text').textContent = "+" + PHONE_PRIMARY.slice(0,3) + " " + PHONE_PRIMARY.slice(3,5) + " " + PHONE_PRIMARY.slice(5,8) + " " + PHONE_PRIMARY.slice(8);
+    // عرض الرقم الثانوي
+    document.querySelector('.small').textContent = "بديل: " + PHONE_SECOND.slice(3,5) + PHONE_SECOND.slice(5);
+
+    // تحديث روابط tel و whatsapp
+    document.querySelectorAll('a[href^="tel:"]').forEach(a => a.href = "tel:+" + PHONE_PRIMARY);
+    document.querySelectorAll('a[href*="wa.me"]').forEach(a => {
+      const base = "https://wa.me/" + PHONE_PRIMARY;
+      const url = new URL(a.href);
+      const message = url.searchParams.get('text') || "سلام / Bonjour ,محتاج نقل سيارة";
+      a.href = base + "?text=" + encodeURIComponent(message);
+    });
+
+    // map
+    if(MAP_IFRAME_SRC && MAP_IFRAME_SRC.length > 5){
+      document.getElementById('map-iframe').src = MAP_IFRAME_SRC;
+    } else {
+      // placeholder text map (user should replace with their Google Maps iframe)
+      document.getElementById('map-iframe').src = "https://maps.google.com/maps?q=Sidi%20Slimane%20Morocco&t=&z=12&ie=UTF8&iwloc=&output=embed";
+    }
+
+    // gallery modal
+    document.querySelectorAll('.gallery img').forEach(img=>{
+      img.addEventListener('click', ()=>{
+        document.getElementById('modal-img').src = img.dataset.img;
+        document.getElementById('img-modal').classList.add('open');
+      });
+    });
+    document.getElementById('close-modal').addEventListener('click', ()=>document.getElementById('img-modal').classList.remove('open'));
+    document.getElementById('img-modal').addEventListener('click', (e)=>{ if(e.target.id==='img-modal') document.getElementById('img-modal').classList.remove('open'); });
+
+    // year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // ====== i18n النصوص بالعربية و الفرنسية ======
+    const strings = {
+      ar: {
+        brand: "DEPANNAGE SIDI SLIMANE",
+        slogan: "نقل السيارات المعطلة — Dépannage & Remorquage",
+        hero_title: "نقل وجرّ السيارات — خدمة سريعة من سيدي سليمان لأي بلاصة",
+        hero_sub: "سيارة خاسرة؟ نجيبوها بكاميّون ديالنا ونوصّلوها للمكان اللي باغي — داخل المدينة أو خارجها 24/7.",
+        call_now: "اتصل الآن",
+        call_now2: "اتصل",
+        operating: "الخدمة:",
+        area: "المنطقة:",
+        price: "التسعيرة:",
+        24h: "24/7",
+        region: "سيدي سليمان → أي بلاصة",
+        from: "حسب المسافة — تواصل للمعلومات",
+        services_title: "الخدمات",
+        svc1_title: "Remorquage / جرّ السيارات",
+        svc1_desc: "نقل السيارة المعطلة إلى الورشة أو أي عنوان تختار.",
+        svc2_title: "نقل داخل/خارج المدينة",
+        svc2_desc: "خدمة للمسافات القصيرة والطويلة.",
+        svc3_title: "Assistance sur place",
+        svc3_desc: "خدمات بسيطة في الطريق (سحب خفيف، تأمين العجلة...).",
+        svc4_title: "استشارة وتنسيق",
+        svc4_desc: "تنسيق مع ورشات التصليح ونقل للوجهة المطلوبة.",
+        gallery_title: "صور الخدمة",
+        where_title: "الموقع",
+        hours: "أوقات الخدمة",
+        hours_desc: "24 ساعة في اليوم — 7 أيام في الأسبوع",
+        available: "متاح 24/7 — Disponible 24/7"
+      },
+      fr: {
+        brand: "DEPANNAGE SIDI SLIMANE",
+        slogan: "Remorquage & Dépannage — Transport de véhicules",
+        hero_title: "Remorquage de véhicules — Intervention rapide depuis Sidi Slimane",
+        hero_sub: "Véhicule en panne ? Nous venons avec notre camion et le transportons à l'endroit souhaité — 24/7.",
+        call_now: "Appeler maintenant",
+        call_now2: "Appeler",
+        operating: "Service:",
+        area: "Zone:",
+        price: "Tarif:",
+        24h: "24/7",
+        region: "Sidi Slimane → Toute destination",
+        from: "Selon la distance — Contactez-nous",
+        services_title: "Services",
+        svc1_title: "Remorquage de véhicule",
+        svc1_desc: "Transport du véhicule en panne vers un atelier ou une adresse.",
+        svc2_title: "Transport local/longue distance",
+        svc2_desc: "Service pour courtes et longues distances.",
+        svc3_title: "Assistance sur place",
+        svc3_desc: "Interventions légères sur site (soutien, sécurisation...).",
+        svc4_title: "Coordination",
+        svc4_desc: "Coordination avec ateliers et organisation du transport.",
+        gallery_title: "Photos d'intervention",
+        where_title: "Localisation",
+        hours: "Horaires",
+        hours_desc: "24 heures / 7 jours",
+        available: "Disponible 24/7 — متاح 24/7"
+      }
+    };
+
+    function setLang(lang){
+      document.documentElement.lang = lang === 'ar' ? 'ar' : 'fr';
+      document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+      document.querySelectorAll('[data-i18n]').forEach(el=>{
+        const key = el.getAttribute('data-i18n');
+        if(strings[lang][key]) el.textContent = strings[lang][key];
+      });
+      document.querySelectorAll('.lang-btn').forEach(b=>b.classList.toggle('active', b.dataset.lang === lang));
+    }
+
+    document.getElementById('lang-ar').addEventListener('click', ()=>setLang('ar'));
+    document.getElementById('lang-fr').addEventListener('click', ()=>setLang('fr'));
+    setLang('ar');
+
+    // tip: تقدر تغيّر الخدمات أو الصور بسهولة بتعديل الـ DOM داخل HTML
+  </script>
+</body>
+</html>
